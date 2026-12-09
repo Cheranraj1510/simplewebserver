@@ -1,5 +1,5 @@
 # EX01 Developing a Simple Webserver
-## Date:
+## Date: 07/12/2026
 
 ## AIM:
 To develop a simple webserver to serve html pages and display the list of protocols in TCP/IP Protocol Suite.
@@ -36,41 +36,33 @@ Start the server script and check for errors.
 Open a browser and navigate to http://127.0.0.1:8000 (or the assigned port).
 
 ## PROGRAM:
+import http.server
 
-from http.server import HTTPServer, BaseHTTPRequestHandler
-
-content = """
+<!DOCTYPE html>
 <html>
-<head><title>TCP/IP Protocol Suite</title></head>
+<head>
+    <title>Simple Web Server</title>
+</head>
 <body>
-<h1>List of Protocols in TCP/IP Protocol Suite</h1>
-<h2>Application Layer</h2>
-<ul><li>HTTP</li><li>FTP</li><li>SMTP</li><li>DNS</li><li>Telnet</li></ul>
-<h2>Transport Layer</h2>
-<ul><li>TCP</li><li>UDP</li></ul>
-<h2>Internet Layer</h2>
-<ul><li>IP</li><li>ICMP</li><li>ARP</li></ul>
-<h2>Network Access Layer</h2>
-<ul><li>Ethernet</li><li>Wi-Fi</li></ul>
+    <h1>Welcome to Python Web Server</h1>
+    <h2>TCP/IP Protocol Suite</h2>
+
+    <ul>
+        <li>HTTP - Hypertext Transfer Protocol</li>
+        <li>FTP - File Transfer Protocol</li>
+        <li>TCP - Transmission Control Protocol</li>
+        <li>IP - Internet Protocol</li>
+        <li>UDP - User Datagram Protocol</li>
+        <li>DNS - Domain Name System</li>
+        <li>SMTP - Simple Mail Transfer Protocol</li>
+    </ul>
 </body>
 </html>
-"""
-
-class MyServer(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.send_header("Content-type", "text/html")
-        self.end_headers()
-        self.wfile.write(content.encode())
-
-server_address = ('', 8000)
-httpd = HTTPServer(server_address, MyServer)
-print("My webserver is running...")
-httpd.serve_forever()
 
 ## OUTPUT:
+<img width="1672" height="941" alt="Python Web Server Development Setup" src="https://github.com/user-attachments/assets/710b1fb3-02a5-4c1f-8035-d93b3b32fc63" />
 
-https://photos.app.goo.gl/jPZBkkkBJ9GKEHEdA
+
 
 ## RESULT:
 The program for implementing simple webserver is executed successfully.
